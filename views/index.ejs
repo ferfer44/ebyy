@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<%= config.businessName %> - Oleh-oleh khas Penajam Paser Utara dari ikan segar pilihan">
+    <title><%= config.businessName %> - Oleh-oleh Khas PPU</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🐟 <%= config.businessName %></h1>
+            <p class="tagline"><%= config.tagline %></p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Oleh-oleh Khas Penajam Paser Utara</h2>
+            <p>Dibuat dari ikan segar pilihan dengan resep tradisional langsung dari Babulu Darat, pesisir yang kaya hasil laut</p>
+            <a href="https://wa.me/<%= config.whatsappNumber %>?text=Halo,%20saya%20mau%20pesan%20<%= encodeURIComponent(config.businessName) %>" 
+               class="btn-whatsapp" target="_blank">
+                📱 Pesan via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="container">
+            <h2>Produk Kami</h2>
+            <div class="product-grid">
+                <% products.forEach(product => { %>
+                <div class="product-card">
+                    <div class="product-image"><%= product.icon %></div>
+                    <h3><%= product.name %></h3>
+                    <p><%= product.description %></p>
+                    <p class="price"><%= product.price %></p>
+                    <a href="https://wa.me/<%= config.whatsappNumber %>?text=Halo,%20saya%20mau%20pesan%20<%= encodeURIComponent(product.name) %>" 
+                       class="btn-order" target="_blank">
+                        Pesan Sekarang
+                    </a>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="container">
+            <h2>Mengapa Pilih Kami?</h2>
+            <div class="features">
+                <div class="feature">
+                    <span class="icon">✨</span>
+                    <h3>Autentik Lokal</h3>
+                    <p>Diproduksi langsung di Babulu Darat, pesisir Babulu Laut</p>
+                </div>
+                <div class="feature">
+                    <span class="icon">🎣</span>
+                    <h3>Ikan Segar</h3>
+                    <p>Menggunakan ikan segar pilihan dari hasil tangkapan lokal</p>
+                </div>
+                <div class="feature">
+                    <span class="icon">👨‍🍳</span>
+                    <h3>Resep Tradisional</h3>
+                    <p>Dibuat dengan resep turun-temurun yang terjaga kualitasnya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location">
+        <div class="container">
+            <h2>Lokasi Kami</h2>
+            <p class="address">📍 <%= config.address %></p>
+            <a href="<%= config.mapsUrl %>" class="btn-maps" target="_blank">
+                🗺️ Buka di Google Maps
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Cocok untuk oleh-oleh wisatawan, pekerja IKN, dan camilan keluarga</p>
+            <a href="https://wa.me/<%= config.whatsappNumber %>?text=Halo,%20saya%20mau%20pesan%20<%= encodeURIComponent(config.businessName) %>" 
+               class="btn-whatsapp-footer" target="_blank">
+                💬 Hubungi Kami
+            </a>
+            <p class="copyright">&copy; <%= new Date().getFullYear() %> <%= config.businessName %></p>
+        </div>
+    </footer>
+</body>
+</html>
